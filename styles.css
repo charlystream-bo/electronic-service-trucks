@@ -240,22 +240,6 @@ body {
     transform: translateY(-10px);
 }
 
-.card-glass::before {
-    content: '';
-    position: absolute;
-    top: -50%;
-    left: -50%;
-    width: 200%;
-    height: 200%;
-    background: radial-gradient(circle at center, rgba(var(--primary), 0.1), transparent);
-    opacity: 0;
-    transition: var(--transition);
-}
-
-.card-glass:hover::before {
-    opacity: 1;
-}
-
 .card-label {
     font-family: 'Space Mono', monospace;
     font-size: 0.7rem;
@@ -401,7 +385,7 @@ body {
     font-family: 'Syne', sans-serif;
 }
 
-/* --- Advanced Image Polish (Natural to Tech-Pro) --- */
+/* --- Image Tech Polish --- */
 .tech-img-container {
     position: relative;
     overflow: hidden;
@@ -419,16 +403,6 @@ body {
     transition: var(--transition);
 }
 
-.tech-img-container::before {
-    content: '';
-    position: absolute;
-    inset: 0;
-    background: linear-gradient(45deg, rgba(0, 240, 255, 0.15), transparent);
-    z-index: 1;
-    mix-blend-mode: overlay;
-    pointer-events: none;
-}
-
 .tech-img-container::after {
     content: '';
     position: absolute;
@@ -439,12 +413,6 @@ body {
     pointer-events: none;
 }
 
-.tech-img-container:hover img {
-    filter: grayscale(0.4) contrast(1.2) brightness(0.8);
-    transform: scale(1.05);
-}
-
-/* HUD Callouts */
 .hud-callout {
     position: absolute;
     z-index: 3;
@@ -455,8 +423,16 @@ body {
     background: rgba(0,0,0,0.8);
     padding: 4px 8px;
     border: 1px solid var(--primary);
-    border-radius: 2px;
-    pointer-events: none;
+}
+
+.item-overlay {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    padding: 40px;
+    background: linear-gradient(to top, rgba(0,0,0,0.9), transparent);
+    z-index: 4;
 }
 
 /* --- Footer --- */
@@ -467,7 +443,8 @@ body {
 }
 
 .footer-main {
-    display: flex;    justify-content: space-between;
+    display: flex;
+    justify-content: space-between;
     margin-bottom: 80px;
     flex-wrap: wrap;
     gap: 50px;
@@ -486,9 +463,30 @@ body {
 }
 
 /* Responsive */
+@media (max-width: 1024px) {
+    .grid { grid-template-columns: 1fr 1fr; }
+}
+
 @media (max-width: 768px) {
-    .navbar { padding: 15px 25px; }
-    .logo-text { font-size: 0.8rem; }
-    .hero-branding { font-size: 4rem; }
+    * { cursor: default !important; }
+    #cursor, #cursor-follower { display: none; }
+    
+    .navbar { padding: 15px 25px; border-radius: 30px; top: 10px; width: 95%; }
+    .logo-text { font-size: 0.8rem; letter-spacing: 1px; }
+    
+    .hero-branding { font-size: 12vw; }
+    .hero-tagline { font-size: 1rem; padding: 0 10px; }
+    
+    .section { padding: 80px 6%; }
     .section-header h2 { font-size: 2.5rem; }
+    
+    .grid { grid-template-columns: 1fr; }
+    .card-glass { padding: 40px 30px; }
+    
+    .tech-img-container { height: 350px !important; }
+    
+    .location-highlights { grid-template-columns: 1fr; }
+    
+    .footer-main { flex-direction: column; text-align: center; }
+    .footer-main div { text-align: center !important; }
 }
