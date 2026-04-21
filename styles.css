@@ -95,6 +95,14 @@ body {
     text-shadow: 0 0 10px var(--primary-glow);
 }
 
+.nav-version {
+    font-family: 'Space Mono', monospace;
+    font-size: 0.7rem;
+    letter-spacing: 2px;
+    opacity: 0.6;
+    color: var(--primary);
+}
+
 /* --- Hero Section --- */
 .hero {
     height: 100vh;
@@ -160,6 +168,14 @@ body {
     margin-bottom: 40px;
 }
 
+.hero-buttons {
+    display: flex;
+    gap: 20px;
+    justify-content: center;
+    flex-wrap: wrap;
+    width: 100%;
+}
+
 /* --- Buttons Neon --- */
 .btn-neon {
     padding: 20px 50px;
@@ -174,6 +190,8 @@ body {
     position: relative;
     overflow: hidden;
     transition: var(--transition);
+    display: inline-block;
+    box-sizing: border-box;
 }
 
 .btn-neon:hover {
@@ -191,6 +209,13 @@ body {
     background: var(--secondary);
     color: #000;
     box-shadow: 0 0 50px var(--secondary-glow);
+}
+
+.btn-block {
+    display: block;
+    width: 100%;
+    text-align: center;
+    margin-top: 40px;
 }
 
 /* --- Sections --- */
@@ -221,6 +246,10 @@ body {
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
     gap: 30px;
+}
+
+.tech-grid {
+    grid-template-columns: 1fr 1fr;
 }
 
 .card-glass {
@@ -356,6 +385,30 @@ body {
     background: rgba(0, 240, 255, 0.05);
 }
 
+.location-wrapper {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 60px;
+    flex-wrap: wrap;
+}
+
+.location-info {
+    flex: 1;
+    min-width: 300px;
+}
+
+.location-image {
+    flex: 1.5;
+    min-width: 300px;
+    height: 550px;
+    border-radius: 40px;
+    overflow: hidden;
+    border: 1px solid var(--border);
+    position: relative;
+    width: 100%;
+}
+
 .location-highlights {
     margin-top: 40px;
     display: grid;
@@ -473,18 +526,25 @@ body {
     
     .navbar { padding: 15px 25px; border-radius: 30px; top: 10px; width: 95%; }
     .logo-text { font-size: 0.8rem; letter-spacing: 1px; }
+    .nav-version { display: none; }
     
     .hero-branding { font-size: 12vw; }
     .hero-tagline { font-size: 1rem; padding: 0 10px; }
+    .hero-buttons { flex-direction: column; gap: 15px; }
+    .btn-neon { padding: 15px 20px; font-size: 0.9rem; width: 100%; text-align: center; }
     
     .section { padding: 80px 6%; }
     .section-header h2 { font-size: 2.5rem; }
     
     .grid { grid-template-columns: 1fr; }
+    .tech-grid { grid-template-columns: 1fr; }
     .card-glass { padding: 40px 30px; }
     
     .tech-img-container { height: 350px !important; }
     
+    .location-wrapper { gap: 40px; }
+    .location-info { min-width: 100%; }
+    .location-image { height: 400px; min-width: 100%; }
     .location-highlights { grid-template-columns: 1fr; }
     
     .footer-main { flex-direction: column; text-align: center; }
